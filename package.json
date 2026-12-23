@@ -1,0 +1,37 @@
+{
+  "name": "yojana-mitra",
+  "version": "2.0.0",
+  "private": true,
+  "description": "AI-powered Government Schemes, Scholarships and Government Jobs Recommendation Platform",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev:express",
+    "build": "npm --prefix shared run build && npm --prefix server run build && npm --prefix client run build",
+    "build:client": "npm --prefix client run build",
+    "build:server": "npm --prefix server run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint",
+    "test:gemini": "npx tsx scripts/test-gemini.ts",
+    "sync:schemes": "npx tsx scripts/sync-opportunities.ts --scope=schemes",
+    "sync:scholarships": "npx tsx scripts/sync-opportunities.ts --scope=scholarships",
+    "sync:jobs": "npx tsx scripts/sync-opportunities.ts --scope=jobs",
+    "sync:internships": "npx tsx scripts/sync-opportunities.ts --scope=internships",
+    "sync:all": "npx tsx scripts/sync-opportunities.ts --scope=all",
+    "provision:admin": "npx tsx scripts/provision-admin.ts",
+    "seed:firestore": "npx tsx scripts/seed-firestore.ts"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@types/node": "^22.13.10",
+    "concurrently": "^9.1.2",
+    "jsdom": "^26.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

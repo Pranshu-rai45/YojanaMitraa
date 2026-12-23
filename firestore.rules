@@ -1,0 +1,155 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.role == 'admin' ||
+        request.auth.token.role == 'super_admin' ||
+        request.auth.token.admin == true
+      );
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && request.auth.token.role == 'super_admin';
+    }
+
+    function isPublishedAndVerified() {
+      return resource.data.publicationStatus == 'published' &&
+             resource.data.verificationStatus == 'verified';
+    }
+
+    // Users collection: users can read/write their own profile,
+    // NEVER escalate role or modify privileged fields.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) &&
+                       request.resource.data.role == 'user' &&
+                       request.resource.data.accountStatus == 'active' &&
+                       request.resource.data.uid == userId;
+      allow update: if (
+        isOwner(userId) &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.accountStatus == resource.data.accountStatus &&
+        request.resource.data.uid == resource.data.uid
+      ) || isSuperAdmin();
+      allow delete: if isOwner(userId) || isSuperAdmin();
+
+      // User private subcollections if any
+      match /{subcollection}/{docId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Public catalog collections: public can ONLY read verified & published records
+    match /schemes/{docId} {
+      allow read: if isPublishedAndVerified() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /scholarships/{docId} {
+      allow read: if isPublishedAndVerified() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /jobs/{docId} {
+      allow read: if isPublishedAndVerified() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /internships/{docId} {
+      allow read: if isPublishedAndVerified() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /categories/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Personal user data: strictly owner-only read/write
+    match /applications/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /bookmarks/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /recommendations/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false; // Server-computed only via Admin SDK
+    }
+
+    match /notifications/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() &&
+                       resource.data.userId == request.auth.uid &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create, delete: if isAdmin();
+    }
+
+    match /reminders/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /chatSessions/{docId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Feedback / Contact submissions
+    match /feedback/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Admin & Ingestion collections: strictly admin-only
+    match /dataSources/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /importJobs/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /importLogs/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /verificationQueue/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /adminLogs/{docId} {
+      allow read: if isAdmin();
+      allow write: if false; // Append-only via Admin SDK
+    }
+
+    match /settings/{docId} {
+      allow read: if docId == 'public' || isAdmin();
+      allow write: if isSuperAdmin();
+    }
+
+    match /analyticsAggregates/{docId} {
+      allow read: if isAdmin();
+      allow write: if false; // Server-computed only
+    }
+  }
+}

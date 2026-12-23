@@ -1,0 +1,2 @@
+title,organization,governmentLevel,category,applicableStates,maxAnnualIncome,minAge,maxAge,officialUrl,sourceUrl,sourceOrganization,applicationDeadline,tags
+"Sample State Skill Stipend Scheme","Dept of Technical Education, Sample State","state","Skills, Jobs & PSU Recruitment","Uttar Pradesh",250000,18,30,"https://example.gov.in/sample-scheme","https://example.gov.in/sample-scheme","Sample State Govt","2027-03-31","skill-development;uttar-pradesh;youth"

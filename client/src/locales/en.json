@@ -1,0 +1,50 @@
+{
+  "brand": {
+    "name": "Yojana Mitra",
+    "tagline": "Independent Opportunity Discovery Platform",
+    "disclaimerShort": "Independent citizen discovery platform — not affiliated with any government ministry or department."
+  },
+  "nav": {
+    "home": "Home",
+    "schemes": "Schemes",
+    "allSchemes": "All Government Schemes",
+    "centralSchemes": "Central Government Schemes",
+    "stateSchemes": "State Government Schemes",
+    "scholarships": "Scholarships",
+    "jobs": "Government Jobs",
+    "psuJobs": "PSU Jobs",
+    "internships": "Government Internships",
+    "eligibilityChecker": "Eligibility Checker",
+    "searchPlaceholder": "Search schemes, scholarships, PSU jobs...",
+    "login": "Login",
+    "register": "Register",
+    "dashboard": "Dashboard",
+    "adminPanel": "Admin Panel",
+    "logout": "Logout"
+  },
+  "hero": {
+    "badge": "AI-Powered + Rule-Verified Discovery",
+    "headline": "Discover Government Opportunities Made for You",
+    "subtitle": "Find government schemes, scholarships and jobs personalized to your eligibility, education and needs.",
+    "primaryCta": "Find My Opportunities",
+    "secondaryCta": "Explore All Schemes"
+  },
+  "sections": {
+    "browseCategory": "Browse by Category",
+    "recommended": "Recommended Opportunities",
+    "latestSchemes": "Latest Government Schemes",
+    "latestScholarships": "Latest Scholarships",
+    "latestJobs": "Latest Government & PSU Jobs",
+    "centralAndState": "Central & State Opportunities",
+    "closingSoon": "Closing Soon Opportunities",
+    "howItWorks": "How Yojana Mitra Works",
+    "aiIntroTitle": "Meet Yojana Mitra AI",
+    "aiIntroDesc": "Ask questions in English, Hindi, or Hinglish. Answers are grounded strictly in verified catalog records with official portal citations.",
+    "faqTitle": "Frequently Asked Questions"
+  },
+  "eligibility": {
+    "appearsEligible": "Appears Eligible",
+    "needsVerification": "Needs Verification",
+    "notEligible": "Does Not Meet Listed Criteria"
+  }
+}

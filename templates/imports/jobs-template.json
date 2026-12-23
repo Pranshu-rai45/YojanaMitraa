@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Sample PSU Graduate Engineer Trainee Template",
+    "organization": "Sample Public Sector Enterprise",
+    "governmentLevel": "psu",
+    "category": "Science, IT & Engineering",
+    "advertisementNumber": "ADVT-01/2027",
+    "vacancies": 45,
+    "recruitmentType": "permanent",
+    "jobLocation": ["All India"],
+    "salaryOrPayLevel": "E1 Grade (₹50,000 - ₹1,60,000)",
+    "selectionProcess": ["Computer-Based Test", "Interview"],
+    "isPsu": true,
+    "gateStatus": "not_required",
+    "applicableStates": ["All India"],
+    "benefits": ["PSU Executive Pay & Perks"],
+    "requiredDocuments": ["B.Tech Degree/Provisional Certificate", "Category Certificate"],
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 27,
+      "ageCutoffDate": "2027-07-01",
+      "requiredQualifications": ["B.Tech", "B.E"],
+      "eligibleBranches": ["CSE", "IT", "ECE"],
+      "minPercentage": 60,
+      "finalYearEligibility": "conditional",
+      "degreeCompletionCutoffDate": "2027-08-31",
+      "gateRequired": false
+    },
+    "officialUrl": "https://www.ncs.gov.in/",
+    "sourceUrl": "https://www.ncs.gov.in/",
+    "sourceOrganization": "Sample PSU",
+    "applicationDeadline": "2027-02-20",
+    "tags": ["psu", "engineering", "without-gate", "btech-cse"]
+  }
+]

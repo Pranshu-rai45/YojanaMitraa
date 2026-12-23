@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yojana-mitra.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/schemes</loc><priority>0.9</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/schemes/central</loc><priority>0.8</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/schemes/state</loc><priority>0.8</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/scholarships</loc><priority>0.9</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/jobs</loc><priority>0.9</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/jobs/psu</loc><priority>0.8</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/internships</loc><priority>0.8</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/eligibility-checker</loc><priority>0.9</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/about</loc><priority>0.5</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/faq</loc><priority>0.6</priority></url>
+  <url><loc>https://yojana-mitra.vercel.app/disclaimer</loc><priority>0.4</priority></url>
+</urlset>

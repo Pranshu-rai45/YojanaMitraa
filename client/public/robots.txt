@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+Allow: /schemes
+Allow: /schemes/central
+Allow: /schemes/state
+Allow: /scholarships
+Allow: /jobs
+Allow: /jobs/psu
+Allow: /internships
+Allow: /eligibility-checker
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /privacy-policy
+Allow: /terms
+Allow: /disclaimer
+
+Disallow: /dashboard
+Disallow: /onboarding
+Disallow: /admin
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://yojana-mitra.vercel.app/sitemap.xml

@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Sample Merit Scholarship Template",
+    "provider": "Sample State Higher Education Council",
+    "organization": "Department of Higher Education",
+    "governmentLevel": "state",
+    "category": "Education & Scholarships",
+    "scholarshipAmount": "₹25,000 per annum",
+    "educationLevels": ["Undergraduate", "B.Tech"],
+    "applicableCourses": ["B.Tech", "B.Sc"],
+    "academicYear": "2026-27",
+    "applicationCycle": "fresh",
+    "scholarshipTypes": ["Merit-Based", "State Government"],
+    "applicableStates": ["Uttar Pradesh"],
+    "benefits": ["Annual tuition & book grant of ₹25,000"],
+    "requiredDocuments": ["Income Certificate", "Domicile Certificate", "Marksheet"],
+    "eligibilityRules": {
+      "maxAnnualIncome": 300000,
+      "minPercentage": 70,
+      "studentRequired": true,
+      "allowedStates": ["Uttar Pradesh"]
+    },
+    "officialUrl": "https://scholarships.gov.in/",
+    "sourceUrl": "https://scholarships.gov.in/",
+    "sourceOrganization": "Department of Higher Education",
+    "applicationDeadline": "2027-02-28",
+    "tags": ["scholarship", "template", "engineering"]
+  }
+]

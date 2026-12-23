@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.role == 'admin' ||
+        request.auth.token.role == 'super_admin'
+      );
+    }
+
+    function isValidDocument() {
+      return request.resource.size <= 5 * 1024 * 1024 &&
+             request.resource.contentType.matches('application/pdf|image/png|image/jpeg');
+    }
+
+    // Official notification PDFs uploaded by admins
+    match /notifications-pdfs/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() &&
+                      request.resource.size <= 10 * 1024 * 1024 &&
+                      request.resource.contentType == 'application/pdf';
+    }
+
+    // User-owned checklists or optional uploads (strictly owner-scoped, max 5MB)
+    match /user-uploads/{userId}/{fileName} {
+      allow read, delete: if isSignedIn() && request.auth.uid == userId;
+      allow create, update: if isSignedIn() && request.auth.uid == userId && isValidDocument();
+    }
+
+    // Admin import staging files
+    match /admin-imports/{allPaths=**} {
+      allow read, write: if isAdmin() && request.resource.size <= 10 * 1024 * 1024;
+    }
+  }
+}
